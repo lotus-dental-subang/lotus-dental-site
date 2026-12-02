@@ -408,6 +408,7 @@ details p{padding:0 0 22px;color:var(--ink-2);max-width:40em}
 }
 .force .rv,.force .ph,.force .ph img{transition:none!important}
 </style>
+<link rel="stylesheet" href="teeth.css">
 </head>
 <body>
 
@@ -454,6 +455,101 @@ details p{padding:0 0 22px;color:var(--ink-2);max-width:40em}
   </div>
 </section>
 
+<!-- 02b WHERE DOES IT HURT (3D teeth: js/teeth.js + js/teeth3d.js, styles in teeth.css) -->
+<section class="sec hurt" id="hurt" data-ch="Where it hurts" data-teeth="toy">
+  <div class="wrap">
+    <div class="folio rv"><span><i class="pet"></i>Find your fix</span><span>Turn it · tap a tooth</span></div>
+    <div class="tx__head" style="margin-top:30px">
+      <h2 class="h2 rv">Where does it <em>hurt?</em></h2>
+      <p class="lede rv">Turn the teeth, tap the spot, and see how we would fix it. Then book on WhatsApp in one tap.</p>
+    </div>
+    <div class="hurt__grid">
+      <div class="hurt__stage rv">
+        <img class="hurt__poster" src="img/teeth-poster.jpg" alt="" width="1200" height="1032" loading="lazy" decoding="async">
+        <canvas id="teethCanvas" role="img" aria-label="3D model of upper and lower teeth. Drag to turn it, tap a tooth to choose it."></canvas>
+        <p class="hurt__hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg>Drag to turn · Tap the teeth that hurt</p>
+        <p class="hurt__picked" id="hurtPicked" aria-live="polite"></p>
+      </div>
+      <div class="hurt__panel">
+        <div class="hurt__mine" hidden>
+          <div class="hurt__minehead"><p class="kick">Your teeth</p><button type="button" class="hurt__clear">Clear all</button></div>
+          <ul class="hurt__chips" aria-live="polite"></ul>
+          <p class="hurt__small">These go into your WhatsApp message, so the dentist knows which teeth.</p>
+        </div>
+        <div>
+          <p class="kick" id="hurtQ">What do you feel?</p>
+          <ul class="hurt__list" role="radiogroup" aria-labelledby="hurtQ">
+            <li><button type="button" role="radio" aria-checked="false" data-p="toothache"><b>Toothache</b><span>Pain when chewing, or at night</span></button></li>
+            <li><button type="button" role="radio" aria-checked="false" data-p="scaling"><b>Due for scaling</b><span>Tartar, stains or bad breath</span></button></li>
+            <li><button type="button" role="radio" aria-checked="false" data-p="cracked"><b>Cracked or chipped tooth</b><span>A sharp edge, pain on biting</span></button></li>
+            <li><button type="button" role="radio" aria-checked="false" data-p="gums"><b>Bleeding gums</b><span>Blood when you brush or floss</span></button></li>
+            <li><button type="button" role="radio" aria-checked="false" data-p="crooked"><b>Crooked teeth</b><span>Crowded, gaps, or a bite that feels off</span></button></li>
+            <li><button type="button" role="radio" aria-checked="false" data-p="missing"><b>Missing tooth</b><span>A gap after losing a tooth</span></button></li>
+            <li><button type="button" role="radio" aria-checked="false" data-p="yellow"><b>Yellow or stained teeth</b><span>Coffee, tea or smoking stains</span></button></li>
+            <li><button type="button" role="radio" aria-checked="false" data-p="wisdom"><b>Wisdom tooth pain</b><span>Pain or swelling at the very back</span></button></li>
+          </ul>
+        </div>
+        <div class="hurt__fix" aria-live="polite">
+          <div data-fix="none"><p class="kick">How we fix it</p><p class="start" style="margin-top:10px">Tap the teeth that hurt (you can pick more than one), then choose what you feel. We'll show you how we fix it.</p>
+            <a class="btn hurt__bookpicked" hidden style="margin-top:16px" href="https://wa.me/60162119904" data-wa="Hi Lotus Dental, I'd like a check-up for these teeth." data-tag="Teeth · Picked teeth">Book a check-up<i><svg><use href="#wa"/></svg></i></a></div>
+          <article data-fix="toothache" hidden>
+            <p class="kick">How we fix it</p><h3>Filling or root canal</h3>
+            <ol><li>We find the cause with a check-up and a digital X-ray.</li><li>Small decay: a tooth-coloured filling, usually in one visit.</li><li>Decay that reaches the nerve: root canal treatment to save the tooth.</li></ol>
+            <p class="note">In pain now? We often have same-day appointments.</p>
+            <p class="reads">Read more: <a href="filling-teeth-price-in-malaysia/">Fillings</a> · <a href="root-canal-treatment-price-in-malaysia/">Root canal</a></p>
+            <a class="btn" href="https://wa.me/60162119904" data-wa="Hi Lotus Dental, I have a toothache. Can I book a check-up?" data-tag="Teeth · Toothache">Book on WhatsApp<i><svg><use href="#wa"/></svg></i></a><button type="button" class="again" data-again>Start over</button>
+          </article>
+          <article data-fix="scaling" hidden>
+            <p class="kick">How we fix it</p><h3>Scaling and polishing</h3>
+            <ol><li>We check your teeth and gums first.</li><li>Scaling removes the hard tartar and stains that brushing can't.</li><li>Polishing leaves your teeth smooth and fresh. Every 6 months is ideal.</li></ol>
+            <p class="note">First visit? Scaling and polishing is RM99.</p>
+            <p class="reads">Read more: <a href="teeth-scaling-price-in-malaysia/">Teeth scaling</a></p>
+            <a class="btn" href="https://wa.me/60162119904" data-wa="Hi Lotus Dental, I'd like to book scaling and polishing." data-tag="Teeth · Scaling">Book on WhatsApp<i><svg><use href="#wa"/></svg></i></a><button type="button" class="again" data-again>Start over</button>
+          </article>
+          <article data-fix="cracked" hidden>
+            <p class="kick">How we fix it</p><h3>Repair with a tooth-coloured filling</h3>
+            <ol><li>We check how deep the crack goes, with an X-ray if needed.</li><li>Small chips are rebuilt with tooth-coloured filling, shaped to match.</li><li>If the crack reaches the nerve, root canal treatment can save the tooth.</li></ol>
+            <p class="reads">Read more: <a href="filling-teeth-price-in-malaysia/">Fillings</a> · <a href="root-canal-treatment-price-in-malaysia/">Root canal</a></p>
+            <a class="btn" href="https://wa.me/60162119904" data-wa="Hi Lotus Dental, I have a cracked or chipped tooth. Can I book a check-up?" data-tag="Teeth · Cracked tooth">Book on WhatsApp<i><svg><use href="#wa"/></svg></i></a><button type="button" class="again" data-again>Start over</button>
+          </article>
+          <article data-fix="gums" hidden>
+            <p class="kick">How we fix it</p><h3>Scaling and gum care</h3>
+            <ol><li>Scaling and polishing removes the tartar that irritates your gums.</li><li>We show you how to brush and floss so the bleeding settles.</li><li>If your gums need more care, our visiting gum specialist (periodontist) can help.</li></ol>
+            <p class="note">First visit? Scaling and polishing is RM99.</p>
+            <p class="reads">Read more: <a href="teeth-scaling-price-in-malaysia/">Teeth scaling</a></p>
+            <a class="btn" href="https://wa.me/60162119904" data-wa="Hi Lotus Dental, my gums bleed when I brush. I'd like to book scaling." data-tag="Teeth · Bleeding gums">Book on WhatsApp<i><svg><use href="#wa"/></svg></i></a><button type="button" class="again" data-again>Start over</button>
+          </article>
+          <article data-fix="crooked" hidden>
+            <p class="kick">How we fix it</p><h3>Braces or Invisalign</h3>
+            <ol><li>We check your teeth and bite, and talk you through your options.</li><li>Braces, or Invisalign clear aligners that are hard to see.</li><li>For children, Myobrace can help guide growing teeth.</li></ol>
+            <p class="reads">Read more: <a href="braces-price-in-selangor/">Braces</a> · <a href="invisalign-malaysia/">Invisalign</a> · <a href="myobrace-malaysia/">Myobrace</a></p>
+            <a class="btn" href="https://wa.me/60162119904" data-wa="Hi Lotus Dental, I'd like to ask about braces or Invisalign for crooked teeth." data-tag="Teeth · Crooked teeth">Book on WhatsApp<i><svg><use href="#wa"/></svg></i></a><button type="button" class="again" data-again>Start over</button>
+          </article>
+          <article data-fix="missing" hidden>
+            <p class="kick">How we fix it</p><h3>Dental implant</h3>
+            <ol><li>We check the gap and the bone with an X-ray.</li><li>An implant replaces the missing root.</li><li>A crown on top fills the gap, so you can bite and smile with confidence.</li></ol>
+            <p class="reads">Read more: <a href="dental-implants-in-malaysia/">Dental implants</a></p>
+            <a class="btn" href="https://wa.me/60162119904" data-wa="Hi Lotus Dental, I have a missing tooth. I'd like to ask about dental implants." data-tag="Teeth · Missing tooth">Book on WhatsApp<i><svg><use href="#wa"/></svg></i></a><button type="button" class="again" data-again>Start over</button>
+          </article>
+          <article data-fix="yellow" hidden>
+            <p class="kick">How we fix it</p><h3>Scaling, then whitening</h3>
+            <ol><li>Scaling and polishing lifts surface stains first.</li><li>Teeth whitening brightens the shade further.</li><li>We tell you what to expect before we start.</li></ol>
+            <p class="reads">Read more: <a href="teeth-whitening-price-in-malaysia/">Teeth whitening</a> · <a href="teeth-scaling-price-in-malaysia/">Teeth scaling</a></p>
+            <a class="btn" href="https://wa.me/60162119904" data-wa="Hi Lotus Dental, I'd like to ask about teeth whitening." data-tag="Teeth · Stained teeth">Book on WhatsApp<i><svg><use href="#wa"/></svg></i></a><button type="button" class="again" data-again>Start over</button>
+          </article>
+          <article data-fix="wisdom" hidden>
+            <p class="kick">How we fix it</p><h3>Wisdom tooth removal</h3>
+            <ol><li>An OPG X-ray shows how your wisdom tooth is lying.</li><li>If it is stuck or keeps hurting, we can remove it.</li><li>We explain the aftercare, so you heal comfortably.</li></ol>
+            <p class="reads">Read more: <a href="wisdom-tooth-extraction-cost-in-malaysia/">Wisdom tooth removal</a></p>
+            <a class="btn" href="https://wa.me/60162119904" data-wa="Hi Lotus Dental, my wisdom tooth hurts. Can I book a check-up?" data-tag="Teeth · Wisdom tooth">Book on WhatsApp<i><svg><use href="#wa"/></svg></i></a><button type="button" class="again" data-again>Start over</button>
+          </article>
+        </div>
+        <p class="hurt__small">A guide only, not a diagnosis. Your dentist will check first.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- 03 TREATMENTS -->
 <section class="sec" id="treatments" data-ch="Treatments" style="padding-top:0">
   <div class="wrap">
@@ -466,15 +562,15 @@ details p{padding:0 0 22px;color:var(--ink-2);max-width:40em}
     <ol class="tx" id="tx">
       <li class="rv"><a href="https://wa.me/60162119904" data-wa="Hi Lotus Dental, I'd like to book scaling and cleaning." data-tag="Treatment · Scaling" data-peek="img/t-scaling.jpg"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5c-2.2 0-3.6 1.8-3.6 4.3 0 2.2.7 3.6 1.3 5.4.6 1.8.7 4.3 1.3 6.3.3 1 .9 1.6 1.5 1.6.9 0 1.2-1 1.4-2.4.3-1.8.6-3.6 3.1-3.6s2.8 1.8 3.1 3.6c.2 1.4.5 2.4 1.4 2.4.6 0 1.2-.6 1.5-1.6.6-2 .7-4.5 1.3-6.3.6-1.8 1.3-3.2 1.3-5.4 0-2.5-1.4-4.3-3.6-4.3-1.6 0-2.7.9-5 .9S8.6 3.5 7 3.5z"/><path d="M19.5 1.5v3M18 3h3M3 1.5v2M2 2.5h2"/></svg><h3>Scaling &amp; cleaning</h3><p>A gentle deep clean and check-up to keep your gums and teeth healthy.</p><span class="go"><span>Book now</span><i><svg><use href="#wa-c"/></svg></i></span></a></li>
       <li class="rv"><a href="https://wa.me/60162119904" data-wa="Hi Lotus Dental, I'd like to book a check-up for my child." data-tag="Treatment · Kids" data-peek="img/g-kidsscan.jpg"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5c-2.2 0-3.6 1.8-3.6 4.3 0 2.2.7 3.6 1.3 5.4.6 1.8.7 4.3 1.3 6.3.3 1 .9 1.6 1.5 1.6.9 0 1.2-1 1.4-2.4.3-1.8.6-3.6 3.1-3.6s2.8 1.8 3.1 3.6c.2 1.4.5 2.4 1.4 2.4.6 0 1.2-.6 1.5-1.6.6-2 .7-4.5 1.3-6.3.6-1.8 1.3-3.2 1.3-5.4 0-2.5-1.4-4.3-3.6-4.3-1.6 0-2.7.9-5 .9S8.6 3.5 7 3.5z"/><path d="M9 9.5h.01M15 9.5h.01M9.5 12.5c1.4 1 3.6 1 5 0"/></svg><h3>Kids dentistry</h3><p>Gentle, fun dental visits designed for children of all ages.</p><span class="go"><span>Book now</span><i><svg><use href="#wa-c"/></svg></i></span></a></li>
-      <li class="rv"><a href="https://wa.me/60162119904" data-wa="Hi Lotus Dental, I'd like to book a consultation about fillings.\" data-tag="Treatment · Fillings" data-peek="img/t-filling.jpg"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5c-2.2 0-3.6 1.8-3.6 4.3 0 2.2.7 3.6 1.3 5.4.6 1.8.7 4.3 1.3 6.3.3 1 .9 1.6 1.5 1.6.9 0 1.2-1 1.4-2.4.3-1.8.6-3.6 3.1-3.6s2.8 1.8 3.1 3.6c.2 1.4.5 2.4 1.4 2.4.6 0 1.2-.6 1.5-1.6.6-2 .7-4.5 1.3-6.3.6-1.8 1.3-3.2 1.3-5.4 0-2.5-1.4-4.3-3.6-4.3-1.6 0-2.7.9-5 .9S8.6 3.5 7 3.5z"/><circle cx="12" cy="9" r="2"/></svg><h3>Fillings</h3><p>Repair cavities and chipped teeth so you can eat and smile comfortably.</p><span class="go"><span>Book now</span><i><svg><use href="#wa-c"/></svg></i></span></a></li>
-      <li class="rv"><a href="https://wa.me/60162119904" data-wa="Hi Lotus Dental, I'd like to book a consultation about braces.\" data-tag="Treatment · Braces" data-peek="img/t-braces.jpg"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5c-2.2 0-3.6 1.8-3.6 4.3 0 2.2.7 3.6 1.3 5.4.6 1.8.7 4.3 1.3 6.3.3 1 .9 1.6 1.5 1.6.9 0 1.2-1 1.4-2.4.3-1.8.6-3.6 3.1-3.6s2.8 1.8 3.1 3.6c.2 1.4.5 2.4 1.4 2.4.6 0 1.2-.6 1.5-1.6.6-2 .7-4.5 1.3-6.3.6-1.8 1.3-3.2 1.3-5.4 0-2.5-1.4-4.3-3.6-4.3-1.6 0-2.7.9-5 .9S8.6 3.5 7 3.5z"/><path d="M3.6 9.5h16.8M10 8h4v3h-4z"/></svg><h3>Braces</h3><p>Metal, ceramic and invisible braces for a straighter, confident smile.</p><span class="go"><span>Book now</span><i><svg><use href="#wa-c"/></svg></i></span></a></li>
-      <li class="rv"><a href="https://wa.me/60162119904" data-wa="Hi Lotus Dental, I'd like to book a consultation about Invisalign.\" data-tag="Treatment · Invisalign" data-peek="img/g-invis.jpg"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 4.8c-2 .3-3.2 2-3.2 4.1 0 3 1.6 5.4 2.2 9 .3 1.7 1 2.7 1.9 2.7 1.2 0 1.5-1.3 1.8-3 .4-2.2.9-3.8 3.8-3.8s3.4 1.6 3.8 3.8c.3 1.7.6 3 1.8 3 .9 0 1.6-1 1.9-2.7.6-3.6 2.2-6 2.2-9 0-2.1-1.2-3.8-3.2-4.1" stroke-dasharray="2 2"/><path d="M7 3.5c-2.2 0-3.6 1.8-3.6 4.3 0 2.2.7 3.6 1.3 5.4.6 1.8.7 4.3 1.3 6.3.3 1 .9 1.6 1.5 1.6.9 0 1.2-1 1.4-2.4.3-1.8.6-3.6 3.1-3.6s2.8 1.8 3.1 3.6c.2 1.4.5 2.4 1.4 2.4.6 0 1.2-.6 1.5-1.6.6-2 .7-4.5 1.3-6.3.6-1.8 1.3-3.2 1.3-5.4 0-2.5-1.4-4.3-3.6-4.3-1.6 0-2.7.9-5 .9S8.6 3.5 7 3.5z"/></svg><h3>Invisalign</h3><p>Clear aligners for a straighter smile, without metal braces.</p><span class="go"><span>Book now</span><i><svg><use href="#wa-c"/></svg></i></span></a></li>
-      <li class="rv"><a href="https://wa.me/60162119904" data-wa="Hi Lotus Dental, I'd like to book a consultation about root canal treatment.\" data-tag="Treatment · Root canal" data-peek="img/t-rootcanal.jpg"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5c-2.2 0-3.6 1.8-3.6 4.3 0 2.2.7 3.6 1.3 5.4.6 1.8.7 4.3 1.3 6.3.3 1 .9 1.6 1.5 1.6.9 0 1.2-1 1.4-2.4.3-1.8.6-3.6 3.1-3.6s2.8 1.8 3.1 3.6c.2 1.4.5 2.4 1.4 2.4.6 0 1.2-.6 1.5-1.6.6-2 .7-4.5 1.3-6.3.6-1.8 1.3-3.2 1.3-5.4 0-2.5-1.4-4.3-3.6-4.3-1.6 0-2.7.9-5 .9S8.6 3.5 7 3.5z"/><path d="M9.5 13.5l.6 6M14.5 13.5l-.6 6"/></svg><h3>Root canal</h3><p>Save your natural tooth with gentle root canal care.</p><span class="go"><span>Book now</span><i><svg><use href="#wa-c"/></svg></i></span></a></li>
-      <li class="rv" hidden><a href="https://wa.me/60162119904" data-wa="Hi Lotus Dental, I'd like to book a consultation about wisdom tooth removal.\" data-tag="Treatment · Wisdom tooth" data-peek="img/t-wisdom.jpg"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5c-2.2 0-3.6 1.8-3.6 4.3 0 2.2.7 3.6 1.3 5.4.6 1.8.7 4.3 1.3 6.3.3 1 .9 1.6 1.5 1.6.9 0 1.2-1 1.4-2.4.3-1.8.6-3.6 3.1-3.6s2.8 1.8 3.1 3.6c.2 1.4.5 2.4 1.4 2.4.6 0 1.2-.6 1.5-1.6.6-2 .7-4.5 1.3-6.3.6-1.8 1.3-3.2 1.3-5.4 0-2.5-1.4-4.3-3.6-4.3-1.6 0-2.7.9-5 .9S8.6 3.5 7 3.5z"/><path d="M17 1.5l3 3M20 1.5l-3 3"/></svg><h3>Wisdom tooth</h3><p>Careful assessment and removal of wisdom teeth that cause pain or crowding.</p><span class="go"><span>Book now</span><i><svg><use href="#wa-c"/></svg></i></span></a></li>
-      <li class="rv" hidden><a href="https://wa.me/60162119904" data-wa="Hi Lotus Dental, I'd like to book a consultation about teeth whitening.\" data-tag="Treatment · Whitening" data-peek="img/t-whitening.jpg"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5c-2.2 0-3.6 1.8-3.6 4.3 0 2.2.7 3.6 1.3 5.4.6 1.8.7 4.3 1.3 6.3.3 1 .9 1.6 1.5 1.6.9 0 1.2-1 1.4-2.4.3-1.8.6-3.6 3.1-3.6s2.8 1.8 3.1 3.6c.2 1.4.5 2.4 1.4 2.4.6 0 1.2-.6 1.5-1.6.6-2 .7-4.5 1.3-6.3.6-1.8 1.3-3.2 1.3-5.4 0-2.5-1.4-4.3-3.6-4.3-1.6 0-2.7.9-5 .9S8.6 3.5 7 3.5z"/><path d="M12 6.5v3M10.5 8h3M18.5 13l1.5-1M19 15.5h2"/></svg><h3>Teeth whitening</h3><p>Brighten your smile, with advice on what suits your teeth.</p><span class="go"><span>Book now</span><i><svg><use href="#wa-c"/></svg></i></span></a></li>
-      <li class="rv" hidden><a href="https://wa.me/60162119904" data-wa="Hi Lotus Dental, I'd like to book a consultation about dental implants.\" data-tag="Treatment · Implants" data-peek="img/t-implants.jpg"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5c-2.2 0-3.6 1.8-3.6 4.3 0 1.6.4 2.6.9 3.6h15.4c.5-1 .9-2 .9-3.6 0-2.5-1.4-4.3-3.6-4.3-1.6 0-2.7.9-5 .9S8.6 3.5 7 3.5z"/><path d="M9 13.5h6M9.5 16h5M10 18.5h4M11 21h2"/></svg><h3>Dental implants</h3><p>Replace missing teeth with safe, lasting, natural-looking implants.</p><span class="go"><span>Book now</span><i><svg><use href="#wa-c"/></svg></i></span></a></li>
-      <li class="rv" hidden><a href="https://wa.me/60162119904" data-wa="Hi Lotus Dental, I'd like to book a consultation about gum treatment.\" data-tag="Treatment · Gum" data-peek="img/t-gum.jpg"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5c-2.2 0-3.6 1.8-3.6 4.3 0 2.2.7 3.6 1.3 5.4.6 1.8.7 4.3 1.3 6.3.3 1 .9 1.6 1.5 1.6.9 0 1.2-1 1.4-2.4.3-1.8.6-3.6 3.1-3.6s2.8 1.8 3.1 3.6c.2 1.4.5 2.4 1.4 2.4.6 0 1.2-.6 1.5-1.6.6-2 .7-4.5 1.3-6.3.6-1.8 1.3-3.2 1.3-5.4 0-2.5-1.4-4.3-3.6-4.3-1.6 0-2.7.9-5 .9S8.6 3.5 7 3.5z"/><path d="M3 11.5c3 1.6 15 1.6 18 0"/></svg><h3>Gum treatment</h3><p>Care for bleeding gums and gum disease from our visiting periodontist.</p><span class="go"><span>Book now</span><i><svg><use href="#wa-c"/></svg></i></span></a></li>
-      <li class="rv" hidden><a href="https://wa.me/60162119904" data-wa="Hi Lotus Dental, I'd like to book a consultation about Myobrace for my child.\" data-tag="Treatment · Myobrace" data-peek="img/t-myobrace.jpg"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5c-2.2 0-3.6 1.8-3.6 4.3 0 2.2.7 3.6 1.3 5.4.6 1.8.7 4.3 1.3 6.3.3 1 .9 1.6 1.5 1.6.9 0 1.2-1 1.4-2.4.3-1.8.6-3.6 3.1-3.6s2.8 1.8 3.1 3.6c.2 1.4.5 2.4 1.4 2.4.6 0 1.2-.6 1.5-1.6.6-2 .7-4.5 1.3-6.3.6-1.8 1.3-3.2 1.3-5.4 0-2.5-1.4-4.3-3.6-4.3-1.6 0-2.7.9-5 .9S8.6 3.5 7 3.5z"/><path d="M4 9.5c2.5 2 13.5 2 16 0"/></svg><h3>Myobrace</h3><p>A gentle early option for growing children, teens and adults.</p><span class="go"><span>Book now</span><i><svg><use href="#wa-c"/></svg></i></span></a></li>
+      <li class="rv"><a href="https://wa.me/60162119904" data-wa="Hi Lotus Dental, I'd like to book a consultation about fillings." data-tag="Treatment · Fillings" data-peek="img/t-filling.jpg"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5c-2.2 0-3.6 1.8-3.6 4.3 0 2.2.7 3.6 1.3 5.4.6 1.8.7 4.3 1.3 6.3.3 1 .9 1.6 1.5 1.6.9 0 1.2-1 1.4-2.4.3-1.8.6-3.6 3.1-3.6s2.8 1.8 3.1 3.6c.2 1.4.5 2.4 1.4 2.4.6 0 1.2-.6 1.5-1.6.6-2 .7-4.5 1.3-6.3.6-1.8 1.3-3.2 1.3-5.4 0-2.5-1.4-4.3-3.6-4.3-1.6 0-2.7.9-5 .9S8.6 3.5 7 3.5z"/><circle cx="12" cy="9" r="2"/></svg><h3>Fillings</h3><p>Repair cavities and chipped teeth so you can eat and smile comfortably.</p><span class="go"><span>Book now</span><i><svg><use href="#wa-c"/></svg></i></span></a></li>
+      <li class="rv"><a href="https://wa.me/60162119904" data-wa="Hi Lotus Dental, I'd like to book a consultation about braces." data-tag="Treatment · Braces" data-peek="img/t-braces.jpg"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5c-2.2 0-3.6 1.8-3.6 4.3 0 2.2.7 3.6 1.3 5.4.6 1.8.7 4.3 1.3 6.3.3 1 .9 1.6 1.5 1.6.9 0 1.2-1 1.4-2.4.3-1.8.6-3.6 3.1-3.6s2.8 1.8 3.1 3.6c.2 1.4.5 2.4 1.4 2.4.6 0 1.2-.6 1.5-1.6.6-2 .7-4.5 1.3-6.3.6-1.8 1.3-3.2 1.3-5.4 0-2.5-1.4-4.3-3.6-4.3-1.6 0-2.7.9-5 .9S8.6 3.5 7 3.5z"/><path d="M3.6 9.5h16.8M10 8h4v3h-4z"/></svg><h3>Braces</h3><p>Metal, ceramic and invisible braces for a straighter, confident smile.</p><span class="go"><span>Book now</span><i><svg><use href="#wa-c"/></svg></i></span></a></li>
+      <li class="rv"><a href="https://wa.me/60162119904" data-wa="Hi Lotus Dental, I'd like to book a consultation about Invisalign." data-tag="Treatment · Invisalign" data-peek="img/g-invis.jpg"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 4.8c-2 .3-3.2 2-3.2 4.1 0 3 1.6 5.4 2.2 9 .3 1.7 1 2.7 1.9 2.7 1.2 0 1.5-1.3 1.8-3 .4-2.2.9-3.8 3.8-3.8s3.4 1.6 3.8 3.8c.3 1.7.6 3 1.8 3 .9 0 1.6-1 1.9-2.7.6-3.6 2.2-6 2.2-9 0-2.1-1.2-3.8-3.2-4.1" stroke-dasharray="2 2"/><path d="M7 3.5c-2.2 0-3.6 1.8-3.6 4.3 0 2.2.7 3.6 1.3 5.4.6 1.8.7 4.3 1.3 6.3.3 1 .9 1.6 1.5 1.6.9 0 1.2-1 1.4-2.4.3-1.8.6-3.6 3.1-3.6s2.8 1.8 3.1 3.6c.2 1.4.5 2.4 1.4 2.4.6 0 1.2-.6 1.5-1.6.6-2 .7-4.5 1.3-6.3.6-1.8 1.3-3.2 1.3-5.4 0-2.5-1.4-4.3-3.6-4.3-1.6 0-2.7.9-5 .9S8.6 3.5 7 3.5z"/></svg><h3>Invisalign</h3><p>Clear aligners for a straighter smile, without metal braces.</p><span class="go"><span>Book now</span><i><svg><use href="#wa-c"/></svg></i></span></a></li>
+      <li class="rv"><a href="https://wa.me/60162119904" data-wa="Hi Lotus Dental, I'd like to book a consultation about root canal treatment." data-tag="Treatment · Root canal" data-peek="img/t-rootcanal.jpg"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5c-2.2 0-3.6 1.8-3.6 4.3 0 2.2.7 3.6 1.3 5.4.6 1.8.7 4.3 1.3 6.3.3 1 .9 1.6 1.5 1.6.9 0 1.2-1 1.4-2.4.3-1.8.6-3.6 3.1-3.6s2.8 1.8 3.1 3.6c.2 1.4.5 2.4 1.4 2.4.6 0 1.2-.6 1.5-1.6.6-2 .7-4.5 1.3-6.3.6-1.8 1.3-3.2 1.3-5.4 0-2.5-1.4-4.3-3.6-4.3-1.6 0-2.7.9-5 .9S8.6 3.5 7 3.5z"/><path d="M9.5 13.5l.6 6M14.5 13.5l-.6 6"/></svg><h3>Root canal</h3><p>Save your natural tooth with gentle root canal care.</p><span class="go"><span>Book now</span><i><svg><use href="#wa-c"/></svg></i></span></a></li>
+      <li class="rv" hidden><a href="https://wa.me/60162119904" data-wa="Hi Lotus Dental, I'd like to book a consultation about wisdom tooth removal." data-tag="Treatment · Wisdom tooth" data-peek="img/t-wisdom.jpg"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5c-2.2 0-3.6 1.8-3.6 4.3 0 2.2.7 3.6 1.3 5.4.6 1.8.7 4.3 1.3 6.3.3 1 .9 1.6 1.5 1.6.9 0 1.2-1 1.4-2.4.3-1.8.6-3.6 3.1-3.6s2.8 1.8 3.1 3.6c.2 1.4.5 2.4 1.4 2.4.6 0 1.2-.6 1.5-1.6.6-2 .7-4.5 1.3-6.3.6-1.8 1.3-3.2 1.3-5.4 0-2.5-1.4-4.3-3.6-4.3-1.6 0-2.7.9-5 .9S8.6 3.5 7 3.5z"/><path d="M17 1.5l3 3M20 1.5l-3 3"/></svg><h3>Wisdom tooth</h3><p>Careful assessment and removal of wisdom teeth that cause pain or crowding.</p><span class="go"><span>Book now</span><i><svg><use href="#wa-c"/></svg></i></span></a></li>
+      <li class="rv" hidden><a href="https://wa.me/60162119904" data-wa="Hi Lotus Dental, I'd like to book a consultation about teeth whitening." data-tag="Treatment · Whitening" data-peek="img/t-whitening.jpg"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5c-2.2 0-3.6 1.8-3.6 4.3 0 2.2.7 3.6 1.3 5.4.6 1.8.7 4.3 1.3 6.3.3 1 .9 1.6 1.5 1.6.9 0 1.2-1 1.4-2.4.3-1.8.6-3.6 3.1-3.6s2.8 1.8 3.1 3.6c.2 1.4.5 2.4 1.4 2.4.6 0 1.2-.6 1.5-1.6.6-2 .7-4.5 1.3-6.3.6-1.8 1.3-3.2 1.3-5.4 0-2.5-1.4-4.3-3.6-4.3-1.6 0-2.7.9-5 .9S8.6 3.5 7 3.5z"/><path d="M12 6.5v3M10.5 8h3M18.5 13l1.5-1M19 15.5h2"/></svg><h3>Teeth whitening</h3><p>Brighten your smile, with advice on what suits your teeth.</p><span class="go"><span>Book now</span><i><svg><use href="#wa-c"/></svg></i></span></a></li>
+      <li class="rv" hidden><a href="https://wa.me/60162119904" data-wa="Hi Lotus Dental, I'd like to book a consultation about dental implants." data-tag="Treatment · Implants" data-peek="img/t-implants.jpg"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5c-2.2 0-3.6 1.8-3.6 4.3 0 1.6.4 2.6.9 3.6h15.4c.5-1 .9-2 .9-3.6 0-2.5-1.4-4.3-3.6-4.3-1.6 0-2.7.9-5 .9S8.6 3.5 7 3.5z"/><path d="M9 13.5h6M9.5 16h5M10 18.5h4M11 21h2"/></svg><h3>Dental implants</h3><p>Replace missing teeth with safe, lasting, natural-looking implants.</p><span class="go"><span>Book now</span><i><svg><use href="#wa-c"/></svg></i></span></a></li>
+      <li class="rv" hidden><a href="https://wa.me/60162119904" data-wa="Hi Lotus Dental, I'd like to book a consultation about gum treatment." data-tag="Treatment · Gum" data-peek="img/t-gum.jpg"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5c-2.2 0-3.6 1.8-3.6 4.3 0 2.2.7 3.6 1.3 5.4.6 1.8.7 4.3 1.3 6.3.3 1 .9 1.6 1.5 1.6.9 0 1.2-1 1.4-2.4.3-1.8.6-3.6 3.1-3.6s2.8 1.8 3.1 3.6c.2 1.4.5 2.4 1.4 2.4.6 0 1.2-.6 1.5-1.6.6-2 .7-4.5 1.3-6.3.6-1.8 1.3-3.2 1.3-5.4 0-2.5-1.4-4.3-3.6-4.3-1.6 0-2.7.9-5 .9S8.6 3.5 7 3.5z"/><path d="M3 11.5c3 1.6 15 1.6 18 0"/></svg><h3>Gum treatment</h3><p>Care for bleeding gums and gum disease from our visiting periodontist.</p><span class="go"><span>Book now</span><i><svg><use href="#wa-c"/></svg></i></span></a></li>
+      <li class="rv" hidden><a href="https://wa.me/60162119904" data-wa="Hi Lotus Dental, I'd like to book a consultation about Myobrace for my child." data-tag="Treatment · Myobrace" data-peek="img/t-myobrace.jpg"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5c-2.2 0-3.6 1.8-3.6 4.3 0 2.2.7 3.6 1.3 5.4.6 1.8.7 4.3 1.3 6.3.3 1 .9 1.6 1.5 1.6.9 0 1.2-1 1.4-2.4.3-1.8.6-3.6 3.1-3.6s2.8 1.8 3.1 3.6c.2 1.4.5 2.4 1.4 2.4.6 0 1.2-.6 1.5-1.6.6-2 .7-4.5 1.3-6.3.6-1.8 1.3-3.2 1.3-5.4 0-2.5-1.4-4.3-3.6-4.3-1.6 0-2.7.9-5 .9S8.6 3.5 7 3.5z"/><path d="M4 9.5c2.5 2 13.5 2 16 0"/></svg><h3>Myobrace</h3><p>A gentle early option for growing children, teens and adults.</p><span class="go"><span>Book now</span><i><svg><use href="#wa-c"/></svg></i></span></a></li>
     </ol>
     <div class="rv" style="margin-top:28px"><button type="button" class="btn btn--ghost" id="txMore" aria-expanded="false">See all 11 treatments</button></div>
   </div>
@@ -864,5 +960,6 @@ var started=false;function go(){if(started)return;started=true;start()}
 if(document.fonts&&document.fonts.load){Promise.all([document.fonts.load('900 100px "Playfair Display"'),document.fonts.ready]).then(go,go);setTimeout(go,2500)}else go();
 })();
 </script>
+<script type="module" src="js/teeth.js"></script>
 </body>
 </html>
