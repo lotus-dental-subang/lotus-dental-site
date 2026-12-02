@@ -1,0 +1,68 @@
+/* Lotus Dental · "Where does it hurt?" 3D teeth section */
+.hurt__grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,64px);align-items:start}
+.hurt__stage{position:sticky;top:96px;aspect-ratio:1/0.86;max-height:calc(100vh - 120px);border-radius:28px;overflow:hidden;
+  background:radial-gradient(120% 90% at 50% 38%,#fff 0%,#FFF4F7 55%,#FDE6EE 100%);border:1px solid var(--hair)}
+.hurt__stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:pan-y;outline:none}
+.hurt__stage canvas:active{cursor:grabbing}
+.hurt__poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .6s var(--ease);pointer-events:none}
+.hurt__stage.is-live .hurt__poster{opacity:0}
+.hurt__hint{position:absolute;left:18px;bottom:16px;display:flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.88);font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--ink-2);pointer-events:none}
+.hurt__hint svg{width:16px;height:16px}
+.hurt__picked{position:absolute;right:16px;top:16px;max-width:70%;padding:7px 14px;border-radius:999px;background:var(--ink);color:#fff;font-size:12.5px;font-weight:700;opacity:0;transform:translateY(-6px);transition:opacity .35s,transform .35s var(--ease);pointer-events:none}
+.hurt__picked.is-on{opacity:1;transform:none}
+
+.hurt__panel{display:flex;flex-direction:column;gap:22px}
+.hurt__list{list-style:none;border-top:1px solid var(--hair)}
+.hurt__list button{width:100%;display:flex;align-items:baseline;justify-content:space-between;gap:14px;padding:14px 14px 14px 4px;background:none;border:0;border-bottom:1px solid var(--hair);
+  font-family:var(--sans);text-align:left;color:var(--ink);cursor:pointer;transition:background .25s,padding .35s var(--ease)}
+.hurt__list button b{font-family:var(--serif);font-weight:400;font-size:clamp(20px,1.7vw,24px);line-height:1.15}
+.hurt__list button span{font-size:13px;color:var(--ink-3);text-align:right;flex:none;max-width:48%}
+.hurt__list button:hover{background:var(--paper-2);padding-left:14px}
+.hurt__list button.is-likely b::after{content:"";display:inline-block;width:8px;height:8px;margin-left:10px;border-radius:50%;background:var(--pink);vertical-align:middle}
+.hurt__list button[aria-checked="true"]{background:var(--lime);padding-left:14px}
+.hurt__list button[aria-checked="true"] span{color:var(--ink)}
+
+.hurt__fix{border-top:3px solid var(--lime);padding-top:20px;min-height:120px}
+.hurt__fix h3{font-family:var(--serif);font-weight:400;font-size:clamp(28px,2.6vw,38px);line-height:1.08;margin:8px 0 14px}
+.hurt__fix ol{list-style:none;counter-reset:s;display:grid;gap:10px;margin-bottom:16px}
+.hurt__fix li{position:relative;padding-left:26px;font-size:15.5px;line-height:1.5;color:var(--ink-2)}
+.hurt__fix li::before{content:"";position:absolute;left:2px;top:.5em;width:10px;height:10px;background:var(--lime);border-radius:0 100% 0 100%;transform:rotate(-8deg)}
+.hurt__fix .note{font-size:14px;font-weight:700;color:var(--navy);margin-bottom:14px}
+.hurt__fix .reads{font-size:14px;color:var(--ink-3);margin:0 0 18px}
+.hurt__fix .reads a{color:var(--ink);font-weight:700}
+.hurt__fix .start{font-size:15.5px;color:var(--ink-2)}
+.hurt__fix .again{margin-left:14px;background:none;border:0;font:inherit;font-size:13px;font-weight:700;color:var(--ink-2);text-decoration:underline;cursor:pointer}
+.hurt__fix article{animation:hurtIn .5s var(--ease)}
+@keyframes hurtIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.hurt__small{font-size:12.5px;color:var(--ink-3)}
+
+.hurt__stage.is-xray{background:radial-gradient(120% 90% at 50% 38%,#3a3640 0%,#232127 60%,#18171b 100%);border-color:#2b2930}
+.hurt__stage.is-clay{background:radial-gradient(120% 90% at 50% 40%,#fff 0%,#F5FBE4 60%,#E7F4C2 100%)}
+.hurt__stage.is-chart{background:#fff;background-image:linear-gradient(var(--hair) 1px,transparent 1px),linear-gradient(90deg,var(--hair) 1px,transparent 1px);background-size:28px 28px}
+.hurt__stage.is-buddy{background:#F3FADF;background-image:radial-gradient(rgba(176,224,24,.35) 2.5px,transparent 3px);background-size:26px 26px}
+.hurt__stage.is-toy{background:#FFF1F5;background-image:radial-gradient(rgba(248,160,184,.45) 2.5px,transparent 3px);background-size:26px 26px}
+.hurt__mine{padding:14px 16px;border-radius:16px;background:var(--paper-2);border:1px solid var(--hair)}
+.hurt__minehead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.hurt__clear{background:none;border:0;font:inherit;font-size:12.5px;font-weight:700;color:var(--ink-2);text-decoration:underline;cursor:pointer}
+.hurt__chips{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.hurt__chips li{display:flex;align-items:center;gap:4px;padding:5px 6px 5px 12px;border-radius:999px;background:var(--lime);font-size:13px;font-weight:700;color:var(--ink)}
+.hurt__chips small{font-weight:600;opacity:.65;margin-left:2px}
+.hurt__chips button{width:24px;height:24px;border-radius:50%;border:0;background:rgba(255,255,255,.7);font-size:15px;line-height:1;cursor:pointer;color:var(--ink)}
+.hurt__fix .btn[hidden]{display:none}
+.hurt__stage.is-plush{background:radial-gradient(120% 90% at 50% 40%,#FFFDF6 0%,#FBF3E4 60%,#F2E6CF 100%)}
+.hurt__stage.is-jelly{background:radial-gradient(120% 90% at 50% 35%,#ffffff 0%,#FDE9F2 55%,#F9D2E3 100%)}
+.hurt__stage.is-lowpoly{background:linear-gradient(160deg,#F7FCEB 0%,#EAF6CF 100%)}
+.hurt__stage.is-float{background:radial-gradient(120% 90% at 50% 40%,#fff 0%,#F4FADF 60%,#E6F3C0 100%)}
+.hurt__stage.is-mouth{background:#FFF1F5;background-image:radial-gradient(rgba(248,160,184,.45) 2.5px,transparent 3px);background-size:26px 26px}
+.hurt__stage.is-porcelain{background:radial-gradient(110% 90% at 50% 28%,#FBF7F1 0%,#E9DFD3 55%,#CDBCAA 100%)}
+.hurt__stage.is-noir{background:radial-gradient(110% 90% at 50% 30%,#3D3142 0%,#241D29 55%,#16121A 100%);border-color:#2b2430}
+.hurt__stage.is-noir .hurt__hint{background:rgba(255,255,255,.1);color:rgba(255,255,255,.8)}
+.hurt__stage.is-paper{background:#F3EADB;background-image:radial-gradient(rgba(120,90,60,.06) 1px,transparent 1.2px);background-size:6px 6px}
+.hurt__stage.is-balloon{background:linear-gradient(180deg,#FDEFF4 0%,#F6FAE8 100%)}
+.hurt__stage.is-lotus{background:radial-gradient(110% 90% at 50% 45%,#FFFFFF 0%,#F7FBEA 55%,#E8F3CC 100%)}
+@media (max-width:900px){
+  .hurt__grid{grid-template-columns:1fr}
+  .hurt__stage{position:sticky;top:76px;z-index:2;aspect-ratio:auto;height:min(46vh,360px);box-shadow:0 14px 30px rgba(40,40,40,.08)}
+  .hurt__list button span{display:none}
+}
+@media (prefers-reduced-motion:reduce){.hurt__fix article{animation:none}}
